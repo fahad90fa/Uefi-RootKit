@@ -275,7 +275,7 @@ git commit -m "update"
 **DO NOT** open public issues for security vulnerabilities.
 
 Instead:
-1. Email security@example.com with details
+1. Email fahad1562009@gmail.com with details
 2. Include proof of concept if available
 3. Allow 90 days for fix before disclosure
 4. We'll credit you in acknowledgments
