@@ -1,0 +1,1 @@
+savedcmd_/home/fahad/Videos/uefi-rootkit/stage1_os_infection/physmem_access.mod := printf '%s\n'   physmem_access.o | awk '!x[$$0]++ { print("/home/fahad/Videos/uefi-rootkit/stage1_os_infection/"$$0) }' > /home/fahad/Videos/uefi-rootkit/stage1_os_infection/physmem_access.mod

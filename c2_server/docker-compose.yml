@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: c2_backend
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql://c2user:changeme@postgres:5432/c2db
+      - C2_SECRET_KEY=${C2_SECRET_KEY:-changeme_generate_random_key}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-changeme_generate_random_jwt_key}
+      - C2_MASTER_KEY=${C2_MASTER_KEY:-changeme_generate_32_byte_key}
+      - FLASK_ENV=production
+      - REQUIRE_CLIENT_CERT=false
+    volumes:
+      - ./backend/certs:/app/certs:ro
+      - c2_data:/app/data
+    networks:
+      - c2_network
+    depends_on:
+      - postgres
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: c2_frontend
+    restart: unless-stopped
+    volumes:
+      - ./backend/certs:/etc/nginx/ssl:ro
+    networks:
+      - c2_network
+    depends_on:
+      - backend
+    ports:
+      - "8040:8040"
+
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    container_name: c2_postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=c2user
+      - POSTGRES_PASSWORD=changeme
+      - POSTGRES_DB=c2db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - c2_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U c2user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  c2_data:
+  postgres_data:
+
+networks:
+  c2_network:
+    driver: bridge

@@ -1,0 +1,213 @@
+SECURITY RESEARCH LICENSE
+Version 1.0, January 2026
+
+Copyright (c) 2026 UEFI Rootkit Framework Contributors
+
+================================================================================
+IMPORTANT NOTICE - READ CAREFULLY BEFORE USE
+================================================================================
+
+This software is provided EXCLUSIVELY for authorized security research,
+educational purposes, and defensive security operations. Unauthorized use
+is STRICTLY PROHIBITED and may constitute a serious criminal offense.
+
+================================================================================
+DEFINITIONS
+================================================================================
+
+"Software" refers to the UEFI Rootkit Framework, including all source code,
+documentation, build scripts, and associated materials.
+
+"Authorized Use" means:
+  - Security research conducted with explicit written permission
+  - Penetration testing in authorized engagements with scope agreements
+  - Educational purposes in controlled laboratory environments
+  - Defensive security training and awareness programs
+  - Academic research with institutional review board approval
+  - Capture The Flag (CTF) competitions and authorized challenges
+
+"Unauthorized Use" means any use not explicitly listed above, including:
+  - Accessing systems without explicit written authorization
+  - Deployment on systems you do not own or have permission to test
+  - Malicious attacks, data theft, or system compromise
+  - Any activity violating local, state, federal, or international law
+
+================================================================================
+GRANT OF LICENSE
+================================================================================
+
+Subject to the terms and conditions of this License, permission is hereby
+granted to any person obtaining a copy of this Software to:
+
+1. STUDY: Examine the source code for educational and research purposes
+2. MODIFY: Create derivative works for authorized security research
+3. USE: Deploy in authorized penetration testing engagements
+4. SHARE: Distribute copies with this license intact
+5. CONTRIBUTE: Submit improvements for defensive security awareness
+
+PROVIDED THAT:
+
+- All use is for Authorized Use only
+- This license and copyright notice are included in all copies
+- Any modifications are clearly documented
+- No warranties are implied or provided
+- No liability is assumed by the authors or contributors
+
+================================================================================
+CONDITIONS AND RESTRICTIONS
+================================================================================
+
+1. AUTHORIZATION REQUIREMENT
+   You MUST have explicit written authorization before:
+   - Testing any system you do not personally own
+   - Deploying implants on any production system
+   - Accessing firmware or system resources
+   - Conducting any security assessment
+
+2. LEGAL COMPLIANCE
+   You MUST comply with all applicable laws, including but not limited to:
+   - Computer Fraud and Abuse Act (18 U.S.C. § 1030) - United States
+   - Computer Misuse Act 1990 - United Kingdom
+   - Convention on Cybercrime (Budapest Convention) - European Union
+   - Cybersecurity Law - People's Republic of China
+   - Information Technology Act - India
+   - Similar laws in all applicable jurisdictions
+
+3. RESPONSIBLE DISCLOSURE
+   If you discover vulnerabilities using this Software:
+   - Notify affected parties before public disclosure
+   - Allow reasonable time for remediation (90 days recommended)
+   - Do not exploit vulnerabilities for personal gain
+   - Follow coordinated vulnerability disclosure practices
+
+4. NO MALICIOUS USE
+   You MUST NOT use this Software to:
+   - Gain unauthorized access to computer systems
+   - Steal, modify, or destroy data without authorization
+   - Disrupt services or cause system damage
+   - Violate privacy or confidentiality
+   - Circumvent security measures for malicious purposes
+
+5. ATTRIBUTION
+   You MUST provide clear attribution:
+   - Maintain copyright notices in all copies
+   - Credit original authors in derivative works
+   - Reference this project in publications or presentations
+   - Acknowledge contributors appropriately
+
+6. MODIFICATIONS
+   If you modify this Software:
+   - Clearly mark modifications and dates
+   - Document changes in commit messages or change logs
+   - Do not remove or alter existing license terms
+   - Include this license in derivative works
+
+================================================================================
+DISCLAIMER OF WARRANTY
+================================================================================
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+THIS SOFTWARE MAY CONTAIN ERRORS, BUGS, OR SECURITY VULNERABILITIES.
+
+USE AT YOUR OWN RISK.
+
+================================================================================
+LIMITATION OF LIABILITY
+================================================================================
+
+IN NO EVENT SHALL THE AUTHORS, COPYRIGHT HOLDERS, OR CONTRIBUTORS BE LIABLE
+FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE
+OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+THIS INCLUDES BUT IS NOT LIMITED TO:
+- Direct, indirect, incidental, or consequential damages
+- Loss of data, revenue, or business opportunities
+- System damage, corruption, or unavailability
+- Legal fees, fines, or criminal penalties
+- Any other damages whatsoever
+
+BY USING THIS SOFTWARE, YOU ACCEPT FULL LEGAL RESPONSIBILITY FOR YOUR ACTIONS.
+
+================================================================================
+ETHICAL USE POLICY
+================================================================================
+
+This Software is designed to demonstrate advanced threats for DEFENSIVE
+purposes. The authors intend this work to:
+
+1. Educate security professionals about firmware-level threats
+2. Enable defenders to detect and mitigate sophisticated attacks
+3. Justify investment in hardware security features
+4. Improve security awareness in organizations
+5. Advance the state of defensive security research
+
+The authors CONDEMN the use of this Software for:
+- Unauthorized access or espionage
+- Financial gain through illegal means
+- Harming individuals, organizations, or critical infrastructure
+- Any malicious or criminal activity
+
+================================================================================
+TERMINATION
+================================================================================
+
+This License is automatically terminated if you:
+- Violate any terms or conditions
+- Use the Software for Unauthorized Use
+- Fail to comply with applicable laws
+- Misrepresent the capabilities or purpose of the Software
+
+Upon termination:
+- You must cease all use immediately
+- Delete all copies of the Software
+- Destroy any derivative works
+- Notify any parties to whom you distributed the Software
+
+================================================================================
+SEVERABILITY
+================================================================================
+
+If any provision of this License is held to be unenforceable, such provision
+shall be reformed only to the extent necessary to make it enforceable, and
+the remainder of the License shall remain in full force and effect.
+
+================================================================================
+GOVERNING LAW
+================================================================================
+
+This License shall be governed by and construed in accordance with the laws
+of the jurisdiction in which the Software is used, without regard to conflict
+of law provisions.
+
+Any disputes arising under this License shall be subject to the exclusive
+jurisdiction of the courts in the applicable jurisdiction.
+
+================================================================================
+ACCEPTANCE
+================================================================================
+
+BY DOWNLOADING, COPYING, INSTALLING, OR USING THE SOFTWARE, YOU ACKNOWLEDGE
+THAT YOU HAVE READ THIS LICENSE, UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS
+TERMS AND CONDITIONS.
+
+IF YOU DO NOT AGREE TO THESE TERMS, DO NOT USE THE SOFTWARE.
+
+================================================================================
+CONTACT INFORMATION
+================================================================================
+
+For questions about this License:
+- Email: security@example.com
+- GitHub: https://github.com/YOUR_USERNAME/uefi-rootkit
+
+For responsible vulnerability disclosure:
+- Email: security@example.com
+- PGP Key: [Available in repository]
+
+================================================================================
+
+END OF LICENSE

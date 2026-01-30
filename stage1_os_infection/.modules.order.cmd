@@ -1,0 +1,1 @@
+savedcmd_/home/fahad/Videos/uefi-rootkit/stage1_os_infection/modules.order := {   echo /home/fahad/Videos/uefi-rootkit/stage1_os_infection/physmem_access.o; :; } > /home/fahad/Videos/uefi-rootkit/stage1_os_infection/modules.order

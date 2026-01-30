@@ -1,0 +1,165 @@
+# Build artifacts
+*.o
+*.a
+*.so
+*.ko
+*.efi
+*.bin
+*.rom
+*.img
+*.log
+
+# EDK2 build directories
+edk2/Build/
+edk2/Conf/build_rule.txt
+edk2/Conf/tools_def.txt
+edk2/Conf/target.txt
+
+# Stage build outputs
+stage1_os_infection/*.ko
+stage2_uefi_payload/*.efi
+stage3_firmware_injection/fw_injector
+stage3_firmware_injection/fit_patcher
+stage3_firmware_injection/me_modifier
+stage3_firmware_injection/flash_spi
+utils/nvram_c2_client
+
+# Firmware images
+firmware_*.bin
+*.fd
+
+# Supply chain packages
+supply_chain_implant_*.tar.gz
+supply_chain_package/
+
+# C2 Server
+c2_server/backend/venv/
+c2_server/backend/*.db
+c2_server/backend/*.log
+c2_server/backend/certs/*.key
+c2_server/backend/certs/*.crt
+c2_server/backend/certs/*.pem
+c2_server/backend/__pycache__/
+c2_server/backend/*.pyc
+c2_server/frontend/node_modules/
+c2_server/frontend/dist/
+c2_server/frontend/build/
+c2_server/frontend/.vite/
+c2_server/*.log
+c2_server/*.pid
+c2_server/postgres_data/
+c2_server/c2_data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+package-lock.json
+yarn.lock
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Docker
+.dockerignore
+
+# QEMU
+qemu/*.qcow2
+qemu/*.img
+qemu/*.fd
+
+# Secrets and credentials
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.txt
+.env
+.env.local
+
+# Temporary files
+*.tmp
+*.temp
+/tmp/
+.cache/
+
+# Core dumps
+core
+core.*
+
+# Session files
+flask_session/
+sessions/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Test outputs
+test_results/
+coverage/
+.coverage
+
+# Certificate authority files (keep structure, ignore actual certs)
+c2_server/backend/certs/*
+!c2_server/backend/certs/.gitkeep
+
+# Operator TOTP secrets
+totp_secrets.txt
+operator_credentials.txt
+
+# Build metadata
+.build/
+build_timestamp
+
+# Compiled Option ROMs
+option_roms/*.rom
+
+# Intel ME region backups
+me_region_*.bin
+
+# CHIPSEC output
+chipsec_*.log
+chipsec_results/
+
+# Zencoder artifacts
+.zencoder/
+.zenflow/

@@ -1,0 +1,140 @@
+═══════════════════════════════════════════════════════════════════
+    SUPPLY CHAIN IMPLANTATION - FIELD DEPLOYMENT GUIDE
+═══════════════════════════════════════════════════════════════════
+
+PACKAGE CONTENTS:
+  firmware/firmware_final.bin     - Compromised UEFI firmware (32 MB)
+  option_roms/*.rom               - Malicious PCI Option ROMs (3 files)
+  tools/flash_spi                 - SPI flash programmer utility
+  docs/DEPLOYMENT.txt             - This file
+  docs/MANIFEST.txt               - Component inventory
+
+IMPLANT CAPABILITIES:
+  ✓ ImplantDxe.efi  - DXE phase persistence (Ring 0)
+  ✓ ImplantSmm.efi  - SMM Ring -2 rootkit with:
+      • 3 Covert C2 Channels (NVRAM, SMBus, WMI)
+      • Anti-Forensics Watchdog (16+ tool signatures)
+      • Self-destruct on detection
+      • Physical memory manipulation
+
+═══════════════════════════════════════════════════════════════════
+DEPLOYMENT SCENARIOS
+═══════════════════════════════════════════════════════════════════
+
+SCENARIO A: SPI Flash Programming (Primary Method)
+────────────────────────────────────────────────
+Required: Physical access + SPI programmer (CH341A/Bus Pirate)
+Time: 5-10 minutes
+Detection: None (offline operation)
+
+Steps:
+1. Locate SPI flash chip on motherboard (usually 8-pin SOIC)
+2. Connect SPI programmer clips
+3. Backup original firmware:
+   ./tools/flash_spi --read original_backup.bin
+
+4. Flash compromised firmware:
+   ./tools/flash_spi --write firmware/firmware_final.bin
+
+5. Verify:
+   ./tools/flash_spi --verify firmware/firmware_final.bin
+
+6. Disconnect programmer, reassemble device
+
+SCENARIO B: Option ROM Injection (Stealth Method)
+────────────────────────────────────────────────
+Required: Physical access + flashrom utility
+Time: 2-5 minutes per device
+Detection: Low (rarely monitored)
+
+Steps:
+1. Identify target NIC device:
+   lspci -v | grep -i network
+
+2. Flash Option ROM:
+   flashrom -p internal -w option_roms/intel_i210.rom -c "chipname"
+
+3. Reboot to activate
+
+Target Devices:
+  • Intel I210 NIC    → intel_i210.rom
+  • Realtek RTL8168   → realtek_rtl8168.rom
+  • Intel I350 NIC    → intel_i350.rom
+
+SCENARIO C: Manufacturing Line Interdiction
+────────────────────────────────────────────
+Required: Access during production/QA
+Time: 1-3 minutes
+Detection: None (pre-deployment)
+
+Steps:
+1. Intercept device during assembly
+2. Replace pristine firmware with firmware_final.bin
+3. Continue production workflow
+4. Device ships to customer pre-compromised
+
+═══════════════════════════════════════════════════════════════════
+POST-DEPLOYMENT VERIFICATION
+═══════════════════════════════════════════════════════════════════
+
+Boot Verification:
+  • System boots normally (no errors)
+  • POST completes without warnings
+  • OS loads successfully
+
+Implant Verification:
+  • Check NVRAM variables: efivar -l | grep SysFw
+  • Monitor C2 heartbeat (SMBus traffic at 0x0400)
+  • Verify no EDR/AV detections
+
+Cleanup:
+  • Securely wipe deployment tools
+  • Remove deployment package from site
+  • Destroy SPI programmer logs
+
+═══════════════════════════════════════════════════════════════════
+OPERATIONAL SECURITY
+═══════════════════════════════════════════════════════════════════
+
+DETECTION RISKS:
+  [LOW]     Option ROM anomalies (if scanned by fwupd)
+  [MEDIUM]  TPM PCR baseline mismatches
+  [HIGH]    Hardware forensics (SPI dump + comparison)
+  [CRITICAL] Boot Guard enabled with production fuses
+
+EVASION:
+  • Use Option ROMs for lower scrutiny
+  • Avoid Intel systems with fused Boot Guard
+  • Target logistics/repair (not manufacturing)
+  • Deploy during authorized maintenance windows
+
+PERSISTENCE ADVANTAGES:
+  ✓ Survives OS reinstall
+  ✓ Survives disk encryption/wipe
+  ✓ Bypasses Secure Boot (Boot Guard disabled)
+  ✓ Invisible to OS-level EDR/AV
+  ✓ Executes before any security software
+
+DEFENSIVE COUNTERMEASURES (for blue teams):
+  • Physical SPI flash dump and hash comparison
+  • CHIPSEC firmware integrity checks
+  • TPM-based attestation with known-good PCRs
+  • Intel Boot Guard with production fuses
+  • Supply chain integrity verification
+
+═══════════════════════════════════════════════════════════════════
+LEGAL NOTICE
+═══════════════════════════════════════════════════════════════════
+
+This package is for AUTHORIZED SECURITY TESTING ONLY.
+Unauthorized use constitutes:
+  • Computer Fraud and Abuse Act (CFAA) violations
+  • Unauthorized access to protected systems
+  • Supply chain tampering (felony)
+
+Deployment requires explicit written authorization from:
+  • Device owner
+  • Network administrator
+  • Legal counsel
+
+═══════════════════════════════════════════════════════════════════

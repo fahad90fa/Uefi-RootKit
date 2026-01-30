@@ -1,0 +1,26 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ImplantSec
+  FILE_GUID                      = F1E2D3C4-B5A6-4978-8C1D-2E3F4A5B6C7D
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = ImplantSecMain
+
+[Sources]
+  ImplantSec.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  PeimEntryPoint
+  BaseLib
+  IoLib
+  DebugLib
+  PciLib
+
+[Ppis]
+
+[Depex]
+  TRUE

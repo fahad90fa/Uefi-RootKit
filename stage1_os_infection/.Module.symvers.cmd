@@ -1,0 +1,1 @@
+savedcmd_/home/fahad/Videos/uefi-rootkit/stage1_os_infection/Module.symvers :=  scripts/mod/modpost -M -m       -o /home/fahad/Videos/uefi-rootkit/stage1_os_infection/Module.symvers -T /home/fahad/Videos/uefi-rootkit/stage1_os_infection/modules.order -i Module.symvers -e 

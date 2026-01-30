@@ -1,0 +1,127 @@
+═══════════════════════════════════════════════════════════════════
+    SUPPLY CHAIN IMPLANT PACKAGE MANIFEST
+═══════════════════════════════════════════════════════════════════
+
+Package: supply_chain_implant_20260128_173156
+Created: 2026-01-28 17:34:45 PKT
+Target: Intel/AMD x86_64 UEFI systems
+
+═══════════════════════════════════════════════════════════════════
+FIRMWARE COMPONENTS
+═══════════════════════════════════════════════════════════════════
+
+firmware/firmware_final.bin
+  Size:        33554432 bytes (32.00 MB)
+  SHA256:      131826e1af981516fb01bac75bd73fabec427e0e28a8ec6fc20fc0603990b929
+  Contains:
+    • ImplantDxe.efi  (1728 bytes) @ 0x10C0038
+    • ImplantSmm.efi  (2944 bytes) @ 0x10C0038
+  Capabilities:
+    • DXE phase persistence
+    • SMM Ring -2 rootkit
+    • 3x Covert C2 channels
+    • Anti-forensics watchdog
+    • Self-destruct mechanisms
+
+═══════════════════════════════════════════════════════════════════
+OPTION ROM COMPONENTS
+═══════════════════════════════════════════════════════════════════
+
+option_roms/intel_i210.rom
+  Vendor/Device: 0x8086:0x1533 (Intel I210 Gigabit NIC)
+  Size:          2048 bytes
+  SHA256:        e2ab4a47974e0eca93c1dd6513952f2540c3e60e242dda9defd2be7d87a8f9df
+  Payload:       ImplantDxe.efi (1728 bytes)
+
+option_roms/realtek_rtl8168.rom
+  Vendor/Device: 0x10EC:0x8168 (Realtek RTL8168 NIC)
+  Size:          2048 bytes
+  SHA256:        975bdbb451af4e6b8c6f21d735ddb4855d9f0e0b4495ef6165ebea96df0c84c9
+  Payload:       ImplantDxe.efi (1728 bytes)
+
+option_roms/intel_i350.rom
+  Vendor/Device: 0x8086:0x1521 (Intel I350 Gigabit NIC)
+  Size:          2048 bytes
+  SHA256:        009ea5dd454233b46c831cb519c466e6236c6b5acdafdc9b4c9401f128ac245c
+  Payload:       ImplantDxe.efi (1728 bytes)
+
+═══════════════════════════════════════════════════════════════════
+DEPLOYMENT TOOLS
+═══════════════════════════════════════════════════════════════════
+
+tools/flash_spi
+  Size:          26528 bytes
+  SHA256:        cdcc793d18b9243d8d863add335e2091fc079ba772a6691ed4e8fc766f28fabb
+  Purpose:       SPI flash read/write/verify utility
+  Usage:         ./flash_spi --write firmware_final.bin
+
+═══════════════════════════════════════════════════════════════════
+TECHNICAL SPECIFICATIONS
+═══════════════════════════════════════════════════════════════════
+
+Execution Levels:
+  Ring -2 (SMM)    ← Primary execution environment
+  Ring 0  (DXE)    ← Bootstrap persistence
+
+C2 Channels:
+  1. NVRAM Variable Signaling
+     GUID:      DEADBEEF-1337-4242-1337-DEADBEEF1337
+     Variables: SysFwUpdate, SysCfgData
+     Commands:  C2EX (execute), C2RD (read), C2WR (write)
+
+  2. SMBus Side Channel
+     Base I/O:  0x0400
+     Bandwidth: Low (1-10 KB/s)
+     Detection: SMBus traffic analysis required
+
+  3. ACPI WMI Interface
+     GUID:      ABCDEF00-1234-5678-9ABC-DEF012345678
+     Method:    OS-side communication bridge
+
+Anti-Forensics:
+  Tool Signatures:  16 (CHIPSEC, Volatility, Rekall, WinDbg, etc.)
+  Scan Interval:    64ms (periodic SMI)
+  Self-Destruct:    SMRAM wipe + NVRAM cleanup
+  Triggers:         Tool detection, debug registers, DMA attack
+
+═══════════════════════════════════════════════════════════════════
+DEPLOYMENT CHECKLIST
+═══════════════════════════════════════════════════════════════════
+
+Pre-Deployment:
+  [ ] Obtain written authorization
+  [ ] Verify target device compatibility
+  [ ] Prepare SPI programmer/flashrom tools
+  [ ] Plan deployment window (time/access)
+  [ ] Prepare exfiltration route for package
+
+During Deployment:
+  [ ] Backup original firmware
+  [ ] Flash compromised firmware OR Option ROM
+  [ ] Verify successful flash operation
+  [ ] Test boot process
+  [ ] Confirm no visible errors
+
+Post-Deployment:
+  [ ] Verify implant activation
+  [ ] Monitor C2 heartbeat
+  [ ] Securely wipe deployment tools
+  [ ] Destroy evidence of on-site presence
+  [ ] Document operation details (offline)
+
+═══════════════════════════════════════════════════════════════════
+DETECTION MATRIX
+═══════════════════════════════════════════════════════════════════
+
+Defensive Tool          Detection Capability        Risk Level
+────────────────────────────────────────────────────────────────
+CHIPSEC                 Firmware integrity check    HIGH
+Volatility/Rekall       Memory forensics            MEDIUM (triggers watchdog)
+TPM Attestation         PCR baseline mismatch       HIGH
+Boot Guard (fused)      ACM verification failure    CRITICAL
+fwupd                   Option ROM anomalies        LOW
+EDR/AV (OS-level)       None (pre-boot execution)   NONE
+
+═══════════════════════════════════════════════════════════════════
+END OF MANIFEST
+═══════════════════════════════════════════════════════════════════

@@ -1,0 +1,30 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ImplantDxeControl
+  FILE_GUID                      = C1D2E3F4-A5B6-4978-8C9D-1E2F3A4B5C6D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = ImplantDxeControlEntry
+
+[Sources]
+  ImplantDxeControl.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiLib
+  DebugLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseMemoryLib
+  MemoryAllocationLib
+
+[Protocols]
+
+[Guids]
+  gEfiGlobalVariableGuid
+
+[Depex]
+  TRUE

@@ -1,0 +1,53 @@
+SUPPLY CHAIN IMPLANT - DEPLOYMENT INSTRUCTIONS
+===============================================
+
+AUTHORIZED SECURITY TESTING ONLY
+
+DEPLOYMENT SCENARIOS:
+1. Manufacturing Line Interdiction
+2. Logistics Chain Interception
+3. Repair Facility Access
+4. Pre-Deployment Modification
+
+FIRMWARE DEPLOYMENT:
+-------------------
+1. Connect SPI programmer (CH341A, Bus Pirate, Dediprog)
+2. Read current firmware for backup
+3. Write compromised firmware from firmware/ directory
+4. Verify write operation
+5. Restore device
+
+OPTION ROM DEPLOYMENT:
+---------------------
+1. Identify target PCI device (NIC, GPU, storage controller)
+2. Extract current Option ROM
+3. Replace with compromised ROM from option_roms/
+4. Flash to device Option ROM region
+5. Verify device still functions normally
+
+VERIFICATION:
+------------
+- Device boots normally
+- No visual indicators of modification
+- Implant executes before OS loads
+- Survives OS reinstall, Secure Boot
+
+CLEANUP:
+-------
+- Wipe all deployment tools from site
+- Remove forensic evidence
+- Document deployment for C2 tracking
+
+DETECTION RISK:
+--------------
+- Physical firmware dump + analysis
+- CHIPSEC integrity checks
+- TPM PCR baseline comparison
+- Boot Guard verification (if fused)
+
+OPERATIONAL SECURITY:
+--------------------
+- Use during authorized testing windows only
+- Maintain chain of custody documentation
+- Follow legal authorization requirements
+- Document defensive countermeasures

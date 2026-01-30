@@ -1,0 +1,42 @@
+[Unit]
+Description=UEFI Firmware Beacon Daemon
+Documentation=https://github.com/tier0-research/uefi-rootkit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+ExecStart=/usr/local/bin/uefi_beacond
+Restart=always
+RestartSec=60
+User=root
+Group=root
+
+# Hardening
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/sys/firmware/efi/efivars /var/lib/uefi_beacond
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=uefi_beacond
+
+# Resource limits
+LimitNOFILE=1024
+LimitNPROC=32
+CPUQuota=10%
+MemoryLimit=50M
+
+[Install]
+WantedBy=multi-user.target
