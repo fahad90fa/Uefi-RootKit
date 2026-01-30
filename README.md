@@ -894,7 +894,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHORS ASSU
 ## 📞 Contact & Responsible Disclosure
 
 For responsible disclosure of security vulnerabilities:
-- **Email:** security@example.com
+- **Email:** fahad1562009@gmail.com
 - **PGP Key:** Available on repository
 
 For research collaboration or questions:
